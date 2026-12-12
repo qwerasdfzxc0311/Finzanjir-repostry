@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: finzanjir-platform-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: FINZANJIR_DEMO_MODE
+        value: "true"
+      - key: FINZANJIR_CORS_ORIGINS
+        value: "*"
+  - type: static
+    name: finzanjir-platform-web
+    buildCommand: echo "Serving static FINZANJIR dashboard"
+    staticPublishPath: ./web
