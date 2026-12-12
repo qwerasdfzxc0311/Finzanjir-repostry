@@ -1,7 +1,7 @@
 """Minimal signed demo tokens. Replace with bank IdP/OIDC integration before production."""
-import base64, hashlib, hmac, json, os, time
+import base64, hashlib, hmac, json, os, time, secrets
 from fastapi import Header, HTTPException, Depends
-SECRET = os.getenv("FINZANJIR_TOKEN_SECRET", "local-development-only-change-before-deploy").encode()
+SECRET = os.getenv("FINZANJIR_TOKEN_SECRET", secrets.token_urlsafe(48)).encode()
 DEMO_MODE = os.getenv("FINZANJIR_DEMO_MODE", "true").lower() == "true"
 def _b64(data: bytes) -> str: return base64.urlsafe_b64encode(data).decode().rstrip("=")
 def issue_demo_token(role: str = "analyst") -> str:
