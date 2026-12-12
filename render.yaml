@@ -11,7 +11,7 @@ services:
         value: "true"
       - key: FINZANJIR_CORS_ORIGINS
         value: "*"
-  - type: static
+  - type: static_site
     name: finzanjir-platform-web
     buildCommand: echo "Serving static FINZANJIR dashboard"
     staticPublishPath: ./web
